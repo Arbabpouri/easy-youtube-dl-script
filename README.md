@@ -1,24 +1,85 @@
-# 📥 Download Videos and Music from YouTube
+# 📥 Easy YouTube Downloader
 
-This project is a simple and practical script for downloading videos and music from YouTube. With this script, you can easily download videos in various qualities or extract the audio from a video and save it as an audio file.
+A lightweight, interactive command-line Python script for downloading YouTube videos in high or low resolution and extracting audio tracks using `pytube`.
 
-### Main Page
-![Main Pgae](./readme/main.png)
-### Downlaod Page
-![Download Page](./readme/video.png)
+![Python](https://img.shields.io/badge/Python-3.x-blue?logo=python&logoColor=white)
+![pytube](https://img.shields.io/badge/Library-pytube-red)
+![colorama](https://img.shields.io/badge/CLI-colorama-green)
 
-## 🚀 Features
+## 📸 Screenshots
 
-- **Video Download**: Download videos in multiple quality options.
-- **Audio Download**: Extract audio from videos and save it as an MP3 file.
-- **User-Friendly Interface**: Easy to use through the command line.
+### Main Menu
+![Main Menu](./readme/main.png)
 
-## 📋 Prerequisites
+### Download Screen
+![Download Screen](./readme/video.png)
 
-To use this script, you need to have Python installed along with the pytube and colorama libraries. You can install them using the following commands:
+## ✨ Features
 
+- **Video Downloads**: Choose between highest resolution (`get_highest_resolution()`) or lowest resolution (`get_lowest_resolution()`), saved to the `Video/` directory.
+- **Audio Downloads**: Extract audio-only streams (`get_audio_only()`), saved to the `Music/` directory.
+- **URL Validation**: Validates `youtube.com` and `youtu.be` links via regular expression before starting a download.
+- **Colorful CLI Interface**: Interactive terminal menu with randomized ANSI colors via `colorama` and animated text output.
+- **Automatic Output Folders**: Automatically creates `Video/` and `Music/` directories if they do not already exist.
 
+## 🛠️ Tech Stack
+
+- **Language**: Python 3
+- **Libraries**:
+  - [`pytube`](https://pypi.org/project/pytube/) — YouTube stream fetching and downloading
+  - [`colorama`](https://pypi.org/project/colorama/) — Cross-platform colored terminal output
+- **Standard Library**: `os`, `re`, `random`, `time`, `datetime`
+
+## 📁 Project Structure
+
+```text
+easy-youtube-dl-script/
+├── Downloader/
+│   └── Youtube.py      # Youtube class handling video/audio stream downloads
+├── readme/
+│   ├── main.png        # Main menu screenshot
+│   └── video.png       # Download screen screenshot
+├── main.py             # CLI entrypoint, menus, and URL validation
+└── README.md
 ```
-pip install colorama
-pip install pytube
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- Python 3.x
+- `pip`
+
+### Installation
+
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/Arbabpouri/easy-youtube-dl-script.git
+   cd easy-youtube-dl-script
+   ```
+
+2. Install the required dependencies:
+   ```bash
+   pip install pytube colorama
+   ```
+
+## 💻 Usage
+
+Run the script from the project root:
+
+```bash
+python main.py
 ```
+
+Follow the interactive menu prompts:
+
+1. **Main Menu**:
+   - `1 ) Downlaod Video` — Opens the quality selection menu:
+     - `1) High Quality` — Downloads the highest available resolution to `Video/`
+     - `2) Low Quality` — Downloads the lowest available resolution to `Video/`
+     - `3) Back` — Returns to the main menu
+     - `4 ) Exit` — Exits the script
+   - `2 ) Download Music` — Prompts for a YouTube URL and downloads the audio-only stream to `Music/`
+   - `3 ) Exit` — Exits the script
+
+2. Paste a valid YouTube URL (`youtube.com` or `youtu.be`) when prompted with `Give Link :`.
